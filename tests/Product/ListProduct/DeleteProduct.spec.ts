@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('test', async ({ page }) => {
+test('Delet Product test', async ({ page }) => {
   await page.goto('https://www.musterp.com/login');
   await page.getByRole('textbox', { name: 'USERNAME' }).click();
   await page.getByRole('textbox', { name: 'USERNAME' }).fill('shubmusterp@yopmail.com');

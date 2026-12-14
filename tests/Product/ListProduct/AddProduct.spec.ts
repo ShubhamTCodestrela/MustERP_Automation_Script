@@ -13,16 +13,13 @@ test('Add Product', async ({ page }) => {
   // Verify login page
   await expect(page.getByRole('textbox', { name: 'USERNAME' })).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'PASSWORD' })).toBeVisible();
-
   // Enter login credentials
   await page.getByRole('textbox', { name: 'USERNAME' }).fill('shubmusterp@yopmail.com');
   await page.getByRole('textbox', { name: 'PASSWORD' }).fill('1234567890');
   await page.getByRole('button', { name: 'Login' }).click();
-
   // Verify successful login
   await expect(page.getByRole('button', { name: 'End tour' })).toBeVisible();
   await page.getByRole('button', { name: 'End tour' }).click();
-
   // Navigate to Products
   await page.getByRole('link', { name: 'Products', description: 'Products' }).click();
   await expect(page.getByRole('link', { name: 'List Products' })).toBeVisible();

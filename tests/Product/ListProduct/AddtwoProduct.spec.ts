@@ -237,7 +237,7 @@ test('Add Product', async ({ page }) => {
   // Save product
       await page.getByRole('button', { name: 'Save', exact: true }).click();
 
-    
+      await page.waitForTimeout(600)
       // 2. Wait for table records to finish loading on the Products page, then capture count
     await expect(page.getByText('Loading records…')).toBeHidden();
     await expect(entryInfo).toBeVisible();
